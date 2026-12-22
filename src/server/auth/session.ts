@@ -38,11 +38,15 @@ async function cognitoSub(): Promise<string | null> {
 
 /** Current signed-in user, from Cognito or (only with demo enabled) the demo cookie. */
 export const getSession = cache(async (): Promise<Session | null> => {
+  // Read cookies first, always: it marks every page that checks the session
+  // as request-time, so Next.js never prerenders a private page as static.
+  const cookieStore = await cookies();
+
   const sub = await cognitoSub();
   if (sub) return { ownerSub: sub, mode: "cognito" };
 
   if (demoEnabled()) {
-    const demoOwner = (await cookies()).get(DEMO_COOKIE)?.value;
+    const demoOwner = cookieStore.get(DEMO_COOKIE)?.value;
     if (demoOwner?.startsWith(DEMO_OWNER_PREFIX)) return { ownerSub: demoOwner, mode: "demo" };
   }
   return null;
@@ -69,6 +73,6 @@ export async function requireProvider(): Promise<ProviderContext> {
   const session = await getSession();
   if (!session) redirect("/ingresar");
   const ctx = await getProviderContext();
-  if (!ctx) redirect("/panel/sin-negocio");
+  if (!ctx) redirect("/bienvenida");
   return ctx;
 }
