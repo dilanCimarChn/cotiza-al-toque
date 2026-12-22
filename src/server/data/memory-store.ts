@@ -33,8 +33,8 @@ export class MemoryStore implements DataStore {
   constructor(
     private readonly options: { filePath?: string; now?: () => number } = {},
   ) {
-    this.data = options.filePath && existsSync(options.filePath)
-      ? { ...empty(), ...(JSON.parse(readFileSync(options.filePath, "utf8")) as Partial<Snapshot>) }
+    this.data = options.filePath && existsSync(/*turbopackIgnore: true*/ options.filePath)
+      ? { ...empty(), ...(JSON.parse(readFileSync(/*turbopackIgnore: true*/ options.filePath, "utf8")) as Partial<Snapshot>) }
       : empty();
   }
 
@@ -44,8 +44,8 @@ export class MemoryStore implements DataStore {
 
   private persist(): void {
     if (!this.options.filePath) return;
-    mkdirSync(dirname(this.options.filePath), { recursive: true });
-    writeFileSync(this.options.filePath, JSON.stringify(this.data, null, 2));
+    mkdirSync(/*turbopackIgnore: true*/ dirname(this.options.filePath), { recursive: true });
+    writeFileSync(/*turbopackIgnore: true*/ this.options.filePath, JSON.stringify(this.data, null, 2));
   }
 
   async getProvider(providerId: string) {
