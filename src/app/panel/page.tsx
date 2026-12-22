@@ -13,7 +13,12 @@ function CatalogTable({ title, items }: { title: string; items: CatalogItem[] })
   return (
     <section className="mt-8">
       <h2 className="text-lg font-semibold">{title}</h2>
-      <table className="tabular mt-3 w-full border-collapse text-sm">
+      <table className="tabular mt-3 w-full table-fixed border-collapse text-sm">
+        <colgroup>
+          <col />
+          <col className="w-24 sm:w-32" />
+          <col className="w-28 sm:w-32" />
+        </colgroup>
         <thead>
           <tr className="border-b border-line text-left text-ink-soft">
             <th scope="col" className="py-2 font-medium">
