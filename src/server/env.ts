@@ -15,6 +15,8 @@ const EnvSchema = z
     DATA_BACKEND: z.enum(["memory", "dynamodb"]).default("memory"),
     TABLE_NAME: z.string().min(1).optional(),
     DEMO_STORE_FILE: z.string().default(".data/demo-store.json"),
+    /** Public number of the system's WhatsApp line (digits only). Not a secret. */
+    WHATSAPP_DISPLAY_NUMBER: z.string().regex(/^\d{8,15}$/).default("15550000000"),
   })
   .refine((env) => env.DATA_BACKEND !== "dynamodb" || env.TABLE_NAME, {
     message: "TABLE_NAME es obligatorio cuando DATA_BACKEND=dynamodb",
