@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f4f6f5;
+  --color-ink: #14201c;
+  --color-ink-soft: #4a5a54;
+  --color-line: #d6deda;
+  --color-brand: #0b5d4b;
+  --color-brand-strong: #084536;
+  --color-brand-tint: #e3efeb;
+  --color-pending: #b45309;
+  --color-pending-tint: #fdf1e3;
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Prices line up digit by digit. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
