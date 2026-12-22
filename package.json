@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint",
     "pretypecheck": "node scripts/ensure-amplify-outputs.mjs",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p amplify/tsconfig.json",
+    "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p amplify/tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "seed": "tsx scripts/seed.ts",
